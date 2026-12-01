@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Megh Gajjar’s software engineering portfolio. Explore RateShield, a full-stack churn platform, and developer tools.">
+  <meta name="theme-color" content="#111116">
+  <title>Megh Gajjar — Software Engineer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="signal.js" defer></script>
+
+  <script src="project-preview.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header shell">
+    <a class="brand" href="#main">Megh Gajjar</a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="outline resume" href="Megh_Gajjar-resume.pdf">Résumé</a>
+  </header>
+  <main id="main">
+    <section class="hero shell" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="mono role">Backend &amp; full-stack engineer</p>
+        <h1 id="hero-title">Megh<br><em>Gajjar.</em></h1>
+        <p class="intro">I build APIs, machine learning applications, and developer tools. My recent work includes a gateway that enforces one rate limit across two replicas.</p>
+        <div class="hero-links">
+          <a class="solid" href="rateshield.html">Try RateShield</a>
+          <a href="https://github.com/meghgajjar">GitHub</a>
+        </div>
+      </div>
+      <canvas class="signal" aria-hidden="true"></canvas>
+      <button class="motion-control" type="button" hidden>Pause animation</button>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="shell">
+        <h2 id="work-title">Selected work</h2>
+<div class="project-deck">
+<a class="project-card tone-0" href="rateshield.html" aria-label="Explore RateShield"><span class="mono">Backend infrastructure</span><h3>RateShield</h3><p>Two gateway replicas. One quota per client. RateShield uses an atomic Redis and Lua token bucket to enforce the same limit wherever the request lands.</p><strong>Two replicas · One shared quota</strong><span class="read-project">Explore project</span><span class="project-preview">In the k6 cache test, repeated GET requests reached the upstream service only once.</span>
+</a>
+<a class="project-card tone-1" href="customer-retention-platform.html" aria-label="Explore Customer Retention Platform"><span class="mono">Full-stack machine learning</span><h3>Customer Retention Platform</h3><p>A React and FastAPI app that scores telecom churn risk, records predictions, and processes CSV uploads in the background.</p><strong>0.8412 ROC-AUC on held-out data</strong><span class="read-project">Explore project</span><span class="project-preview">Celery scores uploaded CSVs in the background while analysts track each row’s result.</span>
+</a>
+<a class="project-card tone-2" href="autodoc.html" aria-label="Explore AutoDoc"><span class="mono">Developer tools</span><h3>AutoDoc</h3><p>A TypeScript CLI that turns JavaScript and TypeScript syntax trees into JSDoc and a Markdown reference.</p><strong>Per-symbol SHA-256 caching</strong><span class="read-project">Explore project</span><span class="project-preview">After one function changes, AutoDoc reuses the cached documentation for unchanged symbols.</span>
+</a>
+<a class="project-card tone-3" href="smart-file-backup.html" aria-label="Explore Smart File Backup"><span class="mono">Storage and versioning</span><h3>Smart File Backup</h3><p>A faculty-supervised Python CLI that deduplicates backups, keeps file history, and restores selected revisions.</p><strong>SHA-256 · SQLite · MinIO</strong><span class="read-project">Explore project</span><span class="project-preview">I backed up two revisions, then restored the older one to a separate path.</span>
+</a></div></div>
+    </section>
+
+    <section class="about shell" id="about" aria-labelledby="about-title">
+      <div><h2 id="about-title">About me</h2>      <figure class="portrait">
+        <img src="megh-gajjar.webp" width="700" height="700" alt="Megh Gajjar" fetchpriority="high">
+        <figcaption class="mono">Binghamton, NY · M.S. ’27</figcaption>
+      </figure></div>
+      <div>
+        <p>I’m finishing my M.S. in Computer Science at Binghamton University in May 2027 and looking for new-grad software engineering roles in backend or full-stack development.</p>
+        <p>I work primarily in Python and TypeScript. I use PostgreSQL and Redis for data and background workflows, and Docker, pytest, and k6 to check that projects behave as expected.</p>
+        <div class="about-connect">
+          <h3>Let’s connect</h3>
+          <a class="solid" href="https://linkedin.com/in/meghgajjar">Connect on LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="shell contact-layout">
+      <div>
+        <h2>Get in touch</h2>
+        <a class="email" href="mailto:mgajjar@binghamton.edu">mgajjar@binghamton.edu</a>
+      </div>
+      <nav aria-label="Profile and résumé links">
+        <a href="https://github.com/meghgajjar">GitHub</a>
+        <a href="https://linkedin.com/in/meghgajjar">LinkedIn</a>
+        <a href="Megh_Gajjar-resume.pdf">Résumé</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

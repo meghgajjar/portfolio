@@ -1,0 +1,16 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RateShield | Megh Gajjar</title><link rel="stylesheet" href="style.css"><script src="demo.js" defer></script></head><body><a class="skip" href="#project">Skip to project</a><header class="header shell"><a class="brand" href="index.html">Megh Gajjar</a><a href="index.html#work">All projects</a><a class="outline" href="Megh_Gajjar-resume.pdf">Résumé</a></header><main class="study shell" id="project"><p class="mono role">Backend infrastructure</p><h1>RateShield</h1><p class="study-intro">Two gateway replicas. One quota per client. RateShield uses an atomic Redis and Lua token bucket to enforce the same limit wherever the request lands.</p><a class="solid" href="https://github.com/meghgajjar/rateshield">View repository on GitHub</a><section><h2>Why share state in Redis?</h2><p>If each replica counted requests locally, switching replicas could give a client extra requests. Both replicas update the same per-client bucket with an atomic Lua operation.</p></section><div class="demo" data-demo>
+            <div class="demo-header"><strong>Try the rate limiter</strong><span class="mono">Simulation</span></div>
+            <p class="demo-hint">Send requests through either replica. Both draw from the same five-token bucket.</p>
+            <div class="replicas">
+              <button type="button" data-replica="A" disabled>Send via replica A</button>
+              <button type="button" data-replica="B" disabled>Send via replica B</button>
+            </div>
+            <div class="bucket" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            <p class="mono quota">5 / 5 tokens remaining</p>
+            <p class="mono outcome" role="status" aria-atomic="true">Waiting for a request</p>
+            <button type="button" class="reset" disabled>Reset bucket</button>
+          </div>
+        <p><a href="https://github.com/meghgajjar/rateshield/blob/main/load-tests/gateway.js">Inspect the k6 gateway test</a></p><section><h2>Implementation and tests</h2>
+              <p>The Express reverse proxy authenticates each API key and uses Redis to cache GET responses. The React dashboard surfaces request analytics, and admins can invalidate cached responses.</p>
+              <p>k6 verified shared quotas across replicas and independent quotas for two clients. A separate cache test confirmed that repeated requests reached the upstream service once.</p>
+            </section><a href="index.html#work">Back to selected work</a></main></body></html>
